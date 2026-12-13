@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
-const WHATSAPP_NUMBER = '5592984287839';
+const WHATSAPP_NUMBER = '5592984286739';
 
 const PILARES = [
   {

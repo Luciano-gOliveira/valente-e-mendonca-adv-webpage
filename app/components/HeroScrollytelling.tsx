@@ -9,6 +9,7 @@ import { useGSAP } from '@gsap/react';
 import * as THREE from 'three';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 type ProgressRef = React.MutableRefObject<{ value: number }>;
 
@@ -186,6 +187,17 @@ export default function HeroScrollytelling() {
         clearProps: 'transform,opacity',
       });
 
+      gsap.set(
+        [
+          '.parallax-wordmark',
+          '.parallax-glow-gold',
+          '.parallax-frame-outer',
+          '.parallax-frame-inner',
+          '.parallax-ticks',
+        ],
+        { force3D: true }
+      );
+
       const pinTimeline = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
@@ -218,12 +230,12 @@ export default function HeroScrollytelling() {
       );
       pinTimeline.to(
         '.parallax-frame-outer',
-        { y: -65, ease: 'none', duration: 3.5 },
+        { y: -28, ease: 'none', duration: 3.5 },
         0
       );
       pinTimeline.to(
         '.parallax-frame-inner',
-        { y: -120, ease: 'none', duration: 3.5 },
+        { y: -48, ease: 'none', duration: 3.5 },
         0
       );
       pinTimeline.to(
@@ -255,7 +267,7 @@ export default function HeroScrollytelling() {
     <div
       id="inicio"
       ref={containerRef}
-      className="relative h-dvh w-full bg-[#121417] overflow-hidden"
+      className="relative h-screen w-full bg-[#121417] overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
@@ -273,11 +285,11 @@ export default function HeroScrollytelling() {
           }}
         />
 
-        {/* Moldura geométrica visível no mobile com leve clareamento e no desktop como antes */}
-        <div className="hero-intro parallax-frame-outer block top-24 bottom-24 right-5 left-5 md:left-auto md:top-24 md:bottom-20 md:right-14 md:w-[36%] absolute border border-white/15 md:border-white/9" />
+        {/* Moldura estável sem conflito com animação de entrada ou resize da barra mobile */}
+        <div className="parallax-frame-outer will-change-transform block top-24 bottom-24 right-5 left-5 md:left-auto md:top-24 md:bottom-20 md:right-14 md:w-[36%] absolute border border-white/15 md:border-white/9" />
 
         {/* Eixo vertical e linhas de grid mais perceptíveis no mobile por conta da máscara */}
-        <div className="hero-intro parallax-frame-inner block top-24 bottom-24 right-[32%] md:top-24 md:bottom-20 md:right-[26%] w-px bg-[#C5A059]/22 md:bg-[#C5A059]/[0.14] absolute">
+        <div className="parallax-frame-inner will-change-transform block top-24 bottom-24 right-[32%] md:top-24 md:bottom-20 md:right-[26%] w-px bg-[#C5A059]/22 md:bg-[#C5A059]/[0.14] absolute">
           <div className="absolute top-[36%] -left-16 w-32 h-px bg-white/14 md:bg-white/8" />
           <div className="absolute bottom-[28%] -left-16 w-32 h-px bg-white/12 md:bg-white/6" />
         </div>

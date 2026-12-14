@@ -292,7 +292,7 @@ export default function HeroScrollytelling() {
       {/* Máscara escura sobre a estátua no mobile para recuar o 3D e reforçar o contraste */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#121417]/60 via-[#121417]/78 to-[#121417]/96 z-15 md:hidden" />
 
-      <div className="absolute inset-x-5 top-44 sm:top-48 md:inset-x-auto md:bottom-auto md:left-16 md:top-1/2 md:-translate-y-1/2 md:w-[40%] z-20 text-white pointer-events-none">
+      <div className="absolute inset-x-5 top-[34%] sm:top-[36%] md:inset-x-auto md:bottom-auto md:left-16 md:top-1/2 md:-translate-y-1/2 md:w-[40%] z-20 text-white pointer-events-none">
         <div className="relative min-h-[195px] sm:min-h-[220px] md:min-h-[260px]">
           <div className="slide-1 absolute inset-x-0 top-0">
             <span className="hero-intro inline-block text-[#C5A059] text-[11px] sm:text-xs md:text-sm tracking-[0.2em] font-medium">
@@ -365,7 +365,7 @@ export default function HeroScrollytelling() {
       {/* Degradê inferior mais alto no mobile cobrindo o pedestal e a faixa marcada */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[44vh] md:h-24 bg-linear-to-t from-[#121417] via-[#121417]/95 to-transparent z-20" />
 
-      <div className="hero-intro absolute bottom-24 sm:bottom-28 md:bottom-6 inset-x-4 z-30 flex flex-col items-center gap-1.5 text-center text-[10px] sm:text-[11px] md:text-xs tracking-[0.16em] md:tracking-widest text-[#C5A059] uppercase pointer-events-none">
+      <div className="hero-intro absolute bottom-10 sm:bottom-12 md:bottom-6 inset-x-4 z-30 flex flex-col items-center gap-1.5 text-center text-[10px] sm:text-[11px] md:text-xs tracking-[0.16em] md:tracking-widest text-[#C5A059] uppercase pointer-events-none">
         <span>Role pra explorar</span>
         <svg
           className="h-4 w-4 animate-bounce text-[#C5A059]"

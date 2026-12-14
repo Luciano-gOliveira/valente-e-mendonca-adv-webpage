@@ -1,30 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-obsidian: #121417;
+  --color-gold: #C5A059;
+  --color-gold-light: #d4b26e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Scrollbar personalizada com a paleta do escritório */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+::-webkit-scrollbar-track {
+  background: #121417;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.38);
+  border-radius: 9999px;
+  border: 1px solid rgba(197, 160, 89, 0.15);
 }
 
-html {
-  scroll-behavior: smooth;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 160, 89, 0.72);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 89, 0.45) #121417;
+}
+
+/* Classe auxiliar para esconder barra horizontal quando desejado */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

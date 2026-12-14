@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Center, useGLTF } from '@react-three/drei';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -64,6 +64,12 @@ function LadyJusticeModel({
 }) {
   const { scene } = useGLTF(MODEL_PATH);
   const groupRef = useRef<THREE.Group>(null);
+  const { viewport } = useThree();
+
+  const isMobile = viewport.width < 4.5;
+  const baseX = isMobile ? 0.35 : 1.15;
+  const baseY = isMobile ? 0.15 : -0.35;
+  const modelScale = isMobile ? 1.54 : 1.8;
 
   const marbleMaterial = useMemo(() => {
     const map = createMarbleTexture();
@@ -106,16 +112,23 @@ function LadyJusticeModel({
         0.12
       );
 
+      groupRef.current.position.x = THREE.MathUtils.lerp(
+        groupRef.current.position.x,
+        baseX,
+        0.12
+      );
+
       groupRef.current.position.y = THREE.MathUtils.lerp(
         groupRef.current.position.y,
-        -0.35 + progress * 0.25,
+        baseY + progress * (isMobile ? 0.15 : 0.25),
         0.12
       );
     }
 
+    const baseZ = isMobile ? 6.1 : 5.6;
     state.camera.position.z = THREE.MathUtils.lerp(
       state.camera.position.z,
-      5.6 - progress * 1.4,
+      baseZ - progress * (isMobile ? 0.9 : 1.4),
       0.12
     );
     state.camera.position.y = THREE.MathUtils.lerp(
@@ -126,8 +139,8 @@ function LadyJusticeModel({
   });
 
   return (
-    <group ref={groupRef} position={[1.15, -0.35, 0]} rotation={[0, -0.24, 0]}>
-      <Center scale={1.8}>
+    <group ref={groupRef} position={[baseX, baseY, 0]} rotation={[0, -0.24, 0]}>
+      <Center scale={modelScale}>
         <primitive object={scene} />
       </Center>
     </group>
@@ -220,17 +233,17 @@ export default function HeroScrollytelling() {
       );
 
       pinTimeline
-        .to('.slide-1', { opacity: 0, y: -30, duration: 1 }, 0.1)
+        .to('.slide-1', { opacity: 0, y: -24, duration: 1 }, 0.1)
         .fromTo(
           '.slide-2',
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: 24 },
           { opacity: 1, y: 0, duration: 1 },
           0.8
         )
-        .to('.slide-2', { opacity: 0, y: -30, duration: 1 }, 1.8)
+        .to('.slide-2', { opacity: 0, y: -24, duration: 1 }, 1.8)
         .fromTo(
           '.slide-3',
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: 24 },
           { opacity: 1, y: 0, duration: 1 },
           2.5
         );
@@ -242,29 +255,31 @@ export default function HeroScrollytelling() {
     <div
       id="inicio"
       ref={containerRef}
-      className="relative h-screen w-full bg-[#121417] overflow-hidden"
+      className="relative h-dvh w-full bg-[#121417] overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
           aria-hidden="true"
-          className="hero-intro opacity-35 parallax-wordmark select-none absolute right-[-4%] md:right-[3%] top-[24%] font-serif text-[7.5rem] md:text-[12.5rem] leading-none tracking-[0.14em] text-white/3"
+          className="hero-intro opacity-35 parallax-wordmark select-none absolute right-[-6%] md:right-[3%] top-[20%] md:top-[24%] font-serif text-[5.2rem] sm:text-[7.5rem] md:text-[12.5rem] leading-none tracking-[0.14em] text-white/3"
         >
           IUSTITIA
         </div>
 
         <div
-          className="parallax-glow-gold absolute right-[12%] md:right-[18%] top-[16%] h-95 w-95 md:h-120 md:w-120 rounded-full blur-3xl opacity-30"
+          className="parallax-glow-gold absolute right-[6%] md:right-[18%] top-[14%] md:top-[16%] h-72 w-72 sm:h-95 sm:w-95 md:h-120 md:w-120 rounded-full blur-3xl opacity-30"
           style={{
             background:
               'radial-gradient(circle, rgba(197,160,89,0.20) 0%, rgba(197,160,89,0.04) 52%, transparent 74%)',
           }}
         />
 
-        <div className="hero-intro parallax-frame-outer hidden md:block absolute top-24 bottom-20 right-14 w-[36%] border border-white/9" />
+        {/* Moldura geométrica visível no mobile com leve clareamento e no desktop como antes */}
+        <div className="hero-intro parallax-frame-outer block top-24 bottom-24 right-5 left-5 md:left-auto md:top-24 md:bottom-20 md:right-14 md:w-[36%] absolute border border-white/15 md:border-white/9" />
 
-        <div className="hero-intro parallax-frame-inner hidden md:block absolute top-24 bottom-20 right-[26%] w-px bg-[#C5A059]/[0.14]">
-          <div className="absolute top-[36%] -left-16 w-32 h-px bg-white/8" />
-          <div className="absolute bottom-[28%] -left-16 w-32 h-px bg-white/6" />
+        {/* Eixo vertical e linhas de grid mais perceptíveis no mobile por conta da máscara */}
+        <div className="hero-intro parallax-frame-inner block top-24 bottom-24 right-[32%] md:top-24 md:bottom-20 md:right-[26%] w-px bg-[#C5A059]/22 md:bg-[#C5A059]/[0.14] absolute">
+          <div className="absolute top-[36%] -left-16 w-32 h-px bg-white/14 md:bg-white/8" />
+          <div className="absolute bottom-[28%] -left-16 w-32 h-px bg-white/12 md:bg-white/6" />
         </div>
 
         <div className="hero-intro parallax-ticks hidden lg:flex flex-col items-end gap-2 absolute right-6 top-1/2 -translate-y-1/2 text-[10px] tracking-[0.2em] text-white/35 uppercase">
@@ -274,44 +289,49 @@ export default function HeroScrollytelling() {
         </div>
       </div>
 
-      <div className="absolute left-6 md:left-16 top-1/2 -translate-y-1/2 w-[88%] md:w-[40%] z-20 text-white pointer-events-none">
-        <div className="slide-1 absolute top-0 left-0">
-          <span className="hero-intro inline-block text-[#C5A059] text-xs md:text-sm tracking-[0.2em] font-medium">
-            01 / TRADIÇÃO
-          </span>
-          <h1 className="hero-intro text-3xl md:text-5xl font-serif mt-4 leading-tight">
-            A DEFESA DE SEUS DIREITOS COM RIGOR E SOLIDEZ
-          </h1>
-          <p className="hero-intro text-gray-400 mt-6 text-base md:text-lg">
-            Advocacia de alta performance e assessoria estratégica em direito
-            corporativo e tributário.
-          </p>
-        </div>
+      {/* Máscara escura sobre a estátua no mobile para recuar o 3D e reforçar o contraste */}
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#121417]/60 via-[#121417]/78 to-[#121417]/96 z-15 md:hidden" />
 
-        <div className="slide-2 absolute top-0 left-0 opacity-0">
-          <span className="text-[#C5A059] text-xs md:text-sm tracking-[0.2em] font-medium">
-            02 / INDEPENDÊNCIA
-          </span>
-          <h2 className="text-3xl md:text-5xl font-serif mt-4 leading-tight">
-            EQUILÍBRIO E IMPARCIALIDADE NA JUSTIÇA
-          </h2>
-          <p className="text-gray-400 mt-6 text-base md:text-lg">
-            Atuação técnica pautada pela precisão jurídica e ética intransigente
-            perante tribunais superiores.
-          </p>
-        </div>
+      <div className="absolute inset-x-5 top-44 sm:top-48 md:inset-x-auto md:bottom-auto md:left-16 md:top-1/2 md:-translate-y-1/2 md:w-[40%] z-20 text-white pointer-events-none">
+        <div className="relative min-h-[195px] sm:min-h-[220px] md:min-h-[260px]">
+          <div className="slide-1 absolute inset-x-0 top-0">
+            <span className="hero-intro inline-block text-[#C5A059] text-[11px] sm:text-xs md:text-sm tracking-[0.2em] font-medium">
+              01 / TRADIÇÃO
+            </span>
+            <h1 className="hero-intro text-2xl sm:text-3xl md:text-5xl font-serif mt-2 md:mt-4 leading-tight">
+              A DEFESA DE SEUS DIREITOS COM RIGOR E SOLIDEZ
+            </h1>
+            <p className="hero-intro text-gray-300 md:text-gray-400 mt-2.5 md:mt-6 text-sm sm:text-base md:text-lg leading-relaxed">
+              Advocacia de alta performance e assessoria estratégica em direito
+              corporativo e tributário.
+            </p>
+          </div>
 
-        <div className="slide-3 absolute top-0 left-0 opacity-0">
-          <span className="text-[#C5A059] text-xs md:text-sm tracking-[0.2em] font-medium">
-            03 / RESULTADOS
-          </span>
-          <h2 className="text-3xl md:text-5xl font-serif mt-4 leading-tight">
-            SEGURANÇA JURÍDICA PARA GRANDES DECISÕES
-          </h2>
-          <p className="text-gray-400 mt-6 text-base md:text-lg">
-            Análise preventiva e contencioso de alta complexidade desenhados sob
-            medida para o seu negócio.
-          </p>
+          <div className="slide-2 absolute inset-x-0 top-0 opacity-0">
+            <span className="text-[#C5A059] text-[11px] sm:text-xs md:text-sm tracking-[0.2em] font-medium">
+              02 / INDEPENDÊNCIA
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-serif mt-2 md:mt-4 leading-tight">
+              EQUILÍBRIO E IMPARCIALIDADE NA JUSTIÇA
+            </h2>
+            <p className="text-gray-300 md:text-gray-400 mt-2.5 md:mt-6 text-sm sm:text-base md:text-lg leading-relaxed">
+              Atuação técnica pautada pela precisão jurídica e ética intransigente
+              perante tribunais superiores.
+            </p>
+          </div>
+
+          <div className="slide-3 absolute inset-x-0 top-0 opacity-0">
+            <span className="text-[#C5A059] text-[11px] sm:text-xs md:text-sm tracking-[0.2em] font-medium">
+              03 / RESULTADOS
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-serif mt-2 md:mt-4 leading-tight">
+              SEGURANÇA JURÍDICA PARA GRANDES DECISÕES
+            </h2>
+            <p className="text-gray-300 md:text-gray-400 mt-2.5 md:mt-6 text-sm sm:text-base md:text-lg leading-relaxed">
+              Análise preventiva e contencioso de alta complexidade desenhados sob
+              medida para o seu negócio.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -342,10 +362,21 @@ export default function HeroScrollytelling() {
         )}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-[#121417] via-[#121417]/70 to-transparent z-20" />
+      {/* Degradê inferior mais alto no mobile cobrindo o pedestal e a faixa marcada */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[44vh] md:h-24 bg-linear-to-t from-[#121417] via-[#121417]/95 to-transparent z-20" />
 
-      <div className="hero-intro absolute bottom-6 left-1/2 -translate-x-1/2 z-30 text-center text-[11px] md:text-xs tracking-widest text-[#C5A059] uppercase pointer-events-none">
-        Scroll para explorar • Modelo 3D Interativo
+      <div className="hero-intro absolute bottom-24 sm:bottom-28 md:bottom-6 inset-x-4 z-30 flex flex-col items-center gap-1.5 text-center text-[10px] sm:text-[11px] md:text-xs tracking-[0.16em] md:tracking-widest text-[#C5A059] uppercase pointer-events-none">
+        <span>Role pra explorar</span>
+        <svg
+          className="h-4 w-4 animate-bounce text-[#C5A059]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
       </div>
     </div>
   );
